@@ -28,3 +28,12 @@ edge-pi/mock-state.json
 !.env*.example
 edge-pi/camera.env
 .agents/handoff.md
+
+# 파이 프로그램: 파이에만 두는 설정과 비밀값, 노트북에 적어 두는 파이 주소
+pi/jaebbangso.json
+pi/jaebbangso.json.tmp
+pi/jaebbangso-upload.env
+pi/jaebbangso-upload.env.tmp
+pi/console-host.txt
+pi/deploy/
+jaebbangso-upload.env

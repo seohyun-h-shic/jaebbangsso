@@ -1,0 +1,7 @@
+# 파이와 맥으로 가는 파일은 LF, Windows 명령 파일은 CRLF로 고정한다
+pi/**/*.py text eol=lf
+pi/**/*.service text eol=lf
+pi/**/*.sh text eol=lf
+pi/*.command text eol=lf
+pi/*.html text eol=lf
+pi/*.cmd text eol=crlf

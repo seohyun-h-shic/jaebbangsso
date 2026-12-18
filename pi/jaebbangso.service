@@ -1,0 +1,36 @@
+# 재빵소 자동 실행 등록 파일 (라즈베리 파이, systemd)
+#
+# 보통은 직접 고치지 않는다. 같은 폴더에서 아래를 실행하면
+# User 와 경로를 이 파이에 맞게 바꿔 등록해 준다.
+#   python3 setup_pi.py
+#
+# 손으로 등록하려면 User 와 경로 두 곳을 고친 뒤:
+#   sudo cp jaebbangso.service /etc/systemd/system/
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now jaebbangso
+#
+# 상태 보기:  systemctl status jaebbangso
+# 출력 보기:  journalctl -u jaebbangso -f     (접속 주소 안내가 여기에 나온다)
+# 끄기:       sudo systemctl stop jaebbangso  (자동 실행을 없애려면 python3 setup_pi.py --remove)
+
+[Unit]
+Description=재빵소 (자판기 카메라 송출)
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+User=pi
+SupplementaryGroups=video
+WorkingDirectory=/home/pi/jaebbangso
+ExecStart=/usr/bin/python3 /home/pi/jaebbangso/jaebbangso.py
+Environment=PYTHONUNBUFFERED=1
+# 송출 콘솔에 "다시 시작" 버튼을 보이게 한다.
+Environment=JAEBBANGSO_SERVICE=1
+# 비정상 종료나 송출 콘솔의 "다시 시작"(종료 코드 75)이면 다시 켠다. 콘솔의 "종료"(코드 0)는 다시 켜지 않는다.
+Restart=on-failure
+RestartSec=3
+# OpenCV가 없어서 끝난 것(코드 2)은 다시 켜도 같으므로 그대로 둔다.
+RestartPreventExitStatus=2
+
+[Install]
+WantedBy=multi-user.target

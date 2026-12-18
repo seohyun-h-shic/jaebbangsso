@@ -1,38 +1,43 @@
-# 재빵소 · 동아리 SHIC 교내 빵 자판기 실시간 확인 서비스 (v4)
+# 재빵소 · 동아리 SHIC 교내 빵 자판기 실시간 확인 서비스
 
-> "빵 남았나, 창문으로 보고 가요"  
-> 라즈베리 파이 5 + Logitech Brio 300이 학교 와이파이로 변화가 있을 때만 자판기 유리창 사진을 Push하고, 전교생은 Vercel Edge CDN을 통해 로그인 없이 접속 리밋 안에서 빵 재고를 눈으로 확인할 수 있는 동아리 **SHIC** 프로젝트입니다.
+> 갓 구운 빵 말고, 갓 확인한 빵.
 
----
+학교 빵 자판기 앞의 라즈베리 파이 카메라가, **누군가 보고 있을 때만** 1초에 사진 1장을 사이트로 올립니다.
+학생은 QR을 찍어 로그인 없이 폰으로 자판기 안을 확인합니다. 지난 사진은 바로 지워집니다.
 
-## 핵심 문서
+- 학생 사이트: <https://jaebbangsso.vercel.app/>
+- 관리 화면: `/admin` (담당자 전용)
 
-- **[v4 최종 아키텍처 명세서 (`docs/SPEC.md`)](docs/SPEC.md)** — HTTPS Push + 변화 감지 + `?v=frameSeq` 불변 CDN 캐시 + ROI Crop + Upstash Redis 설계
-- **[새 에이전트 프롬프트 (`docs/AGENT_PROMPT.md`)](docs/AGENT_PROMPT.md)** — Vercel 배포·파이 현장 설치·관리자 확장을 이어가기 위한 프롬프트 모음
-- **[구버전 보관 안내 (`legacy/README.md`)](legacy/README.md)** — 격리된 과거 Firebase·React·자동 재고 분석·Cloudflare 코드 (**절대 import/배포 금지**)
+**이어받는 사람은 [`HANDOVER.md`](HANDOVER.md)부터 읽으십시오.** 계정, 비밀값을 넘기는 법, 운영, 배포, 장애 대응, 남은 일이 모두 거기 있습니다.
 
----
+## 구성
 
-## v4 구조 한눈에 보기
+| 부분 | 기술 | 위치 |
+|---|---|---|
+| 카메라 | Raspberry Pi 5 + Logitech Brio 300, Python 표준 라이브러리 | [`pi/`](pi/) |
+| 사이트·API | Vercel 함수(Node 22), Vite 정적 화면 | [`api/`](api/), [`web-dashboard/`](web-dashboard/) |
+| 데이터 | Upstash Redis(최신 사진 1장, 설정, 시청 상태) | Vercel 환경 변수로 연결 |
+| 부스 포스터 | HTML 양식 | [`poster/`](poster/) |
+| 2026년 기록 | 기획, 검증, 안정성 분석 | [`docs/records/`](docs/records/) |
 
-- **Cloudflare Tunnel 불필요:** 파이가 일반 HTTPS `POST /api/device/frame`으로 밀어올리므로 학교 방화벽 영향을 덜 받고 외부 인바운드 포트를 열 필요가 없습니다.
-- **트래픽·무료 한도 극대화:** 파이는 `MotionGate`로 변화가 생겼을 때만(최소 2초 간격) 이미지를 전송하고 정지 시 30초마다 생존신고만 보냅니다. 학생들은 `GET /api/status`로 번호(`frameSeq`)가 바뀐 걸 확인한 뒤에만 `GET /api/frame?v=<seq>`(`immutable` CDN 캐시)를 받습니다.
-- **초상권·헛걸음 방지:** `BREAD_CROP`으로 자판기 유리창만 잘라 보내며, 파이 신호가 90초 이상 끊기면 Stale 경고를 띄웁니다.
-- **접속 리밋:** 익명 `HttpOnly` 쿠키 기준 1회 `60초` · 일일 `300초` · 쿨다운 `30초` · KST 평일 `08:00~17:00` 운영 제한.
+`edge-pi/`, `legacy/`, `docs/SPEC.md`, `docs/AGENT_PROMPT.md`는 지금 구조 이전의 설계입니다. 참고만 하십시오.
 
----
-
-## 테스트 및 빌드 명령
+## 테스트와 빌드
 
 ```bash
-# 1) 라즈베리 파이 단위 테스트 (camera_preview + pusher)
-python -m unittest discover -s edge-pi/tests -v
-
-# 2) Vercel API & 접속 리밋 보안 테스트 (외부 의존성 0개)
-npm run test:api
-
-# 3) 웹 대시보드 공개 빌드 및 오프라인 미리보기 빌드
-npm --prefix web-dashboard ci
-npm --prefix web-dashboard run build:public
-npm --prefix web-dashboard run build:preview
+npm run test:api                                        # 사이트 API
+npm --prefix web-dashboard ci && npm --prefix web-dashboard run build:public
+cd pi && python3 -X utf8 -m unittest discover -s tests -v   # 파이 프로그램
 ```
+
+`main`에 올리면 Vercel(팀 `shicteam04`)이 자동으로 배포합니다. 운영 시간(평일 08:00~16:45)에는 배포하지 않습니다.
+
+## 지키는 것
+
+1. 학생 화면에서 카메라 URL을 입력·수정하거나 재연결 주소를 바꿀 수 있는 길을 만들지 않습니다.
+2. 관리자 비밀번호, API 시크릿, 장치 토큰을 코드(`VITE_*` 포함), HTML, `localStorage`, Git에 넣지 않습니다. 이 저장소는 공개입니다.
+3. 학생의 이름·학번 같은 개인 정보를 저장소에 올리지 않습니다.
+
+---
+
+2026학년도 동아리 SHIC 제작.

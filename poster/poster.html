@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>재빵소 부스 포스터 (A4)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@500;700&display=swap">
+<style>
+@font-face{font-family:Jua;src:url(img/Jua-Regular.ttf)}
+@page{size:210mm 297mm;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font-family:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-weight:500;color:#2b3a33;word-break:keep-all;font-synthesis:none}
+h1,h2,h3,.jua{font-family:Jua,sans-serif;font-weight:400}
+.sheet{position:relative;width:210mm;height:297mm;overflow:hidden;background:#f4ebdd}
+/* 간판 */
+.fascia{height:35mm;background:#2f4a3e;display:flex;align-items:center;gap:5mm;padding:1mm 13mm 0}
+.fascia svg{width:21mm;height:19.5mm;flex:none}
+h1{font-size:74pt;line-height:1;padding-top:1.6mm;color:#f3d9a4;letter-spacing:1mm;white-space:nowrap}
+.fascia p{margin-left:auto;font:400 15pt/1 Jua;color:#e7c987;padding-top:1mm}
+.awning{display:block;width:210mm;height:10mm}
+/* 한 줄 소개 + 팀 */
+.intro{position:absolute;left:13mm;top:51.5mm;width:122mm}
+.intro h2{font-size:39pt;line-height:1.14;color:#2f4a3e}
+.intro p{margin-top:2.5mm;font-size:14.5pt;line-height:1.5}
+.team{position:absolute;right:13mm;top:43mm;width:60mm;transform:rotate(1.5deg)}
+.team svg{display:block;width:40mm;height:10mm;margin:0 auto -1mm}
+.board{background:#8e5b34;border:1.1mm solid #6e4426;border-radius:2mm;padding:2.6mm 4mm 3mm;color:#fff4e0;text-align:center}
+.board b{display:block;font:400 21pt/1.1 Jua}
+.board ul{list-style:none;margin-top:1.6mm;font-size:12pt;line-height:1.55}
+/* 네 명 이상이면 두 줄로 나눈다 */
+.board ul:has(li:nth-child(4)){display:grid;grid-template-columns:1fr 1fr;font-size:10.5pt;white-space:nowrap}
+/* 계기 · 기능 */
+.mid{position:absolute;left:13mm;right:13mm;top:108mm;display:grid;grid-template-columns:80mm 1fr;gap:9mm}
+.sec{font-size:19pt;line-height:1.15;color:#a8491f;margin-bottom:2.4mm}
+.mid p{font-size:11.5pt;line-height:1.58}
+.name{margin-top:2.6mm;font:400 14pt/1 Jua;color:#2f4a3e;display:flex;align-items:center;gap:1.8mm}
+.name span{background:#fff8ec;border:.4mm solid #c9b795;border-radius:1.2mm;padding:1.5mm 2.4mm 1.2mm}
+.name span.r{background:#2f4a3e;border-color:#2f4a3e;color:#f3d9a4}
+.feat{list-style:none;display:grid;gap:2mm}
+.feat li{display:grid;grid-template-columns:11mm 1fr;gap:3.4mm;align-items:center}
+.feat svg{width:11mm;height:11mm}
+.feat b{display:block;font:400 14.5pt/1.2 Jua;color:#2f4a3e}
+.feat span{font-size:11pt;line-height:1.4}
+/* 사용법 */
+.how{position:absolute;left:13mm;right:13mm;top:162.5mm}
+.steps{display:grid;grid-template-columns:44mm 44mm 1fr;gap:8.5mm}
+.step h3{display:flex;align-items:center;gap:2mm;font-size:15pt;line-height:1;color:#2f4a3e;margin-bottom:2.4mm;white-space:nowrap}
+.step h3 i{flex:none;width:7.4mm;height:7.4mm;border-radius:50%;background:#e07f55;color:#2b1508;font-style:normal;display:grid;place-items:center;font-size:14pt;padding-top:.4mm}
+.phone{position:relative;width:44mm;height:66mm;border:1.5mm solid #1f3329;border-bottom:0;border-radius:5mm 5mm 0 0;overflow:hidden;background:#1f3329}
+.phone img.full{display:block;width:100%}
+.scan{position:absolute;inset:0;background:#33413b;display:grid;place-items:center;align-content:center;gap:4mm;color:#fff;text-align:center;font-size:10.5pt;line-height:1.4}
+.scan .qr{position:relative;width:24mm;height:24mm;padding:1.2mm}
+.scan .qr img{width:100%;display:block}
+.scan .qr:before{content:"";position:absolute;inset:-2.4mm;border:.9mm solid #f4d774;border-radius:2.5mm;
+ -webkit-mask:conic-gradient(#000 0 0) 0 0/7mm 7mm no-repeat,conic-gradient(#000 0 0) 100% 0/7mm 7mm no-repeat,conic-gradient(#000 0 0) 0 100%/7mm 7mm no-repeat,conic-gradient(#000 0 0) 100% 100%/7mm 7mm no-repeat}
+.tap{position:absolute;left:20.5mm;top:49mm;width:11mm}
+.cap{margin-top:1mm;font-size:9.5pt;line-height:1.3;color:#5e5446;width:78mm;text-align:right}
+.window{width:78mm;background:#1f3329;border-radius:3.4mm;padding:1.2mm}
+.window img{display:block;width:100%;border-radius:2.4mm}
+/* 체험 */
+.try{position:absolute;left:0;right:0;bottom:0;height:49mm;background:#2f4a3e;color:#fff4e0;display:grid;grid-template-columns:41mm 1fr 62mm;gap:8mm;align-items:center;padding:0 13mm}
+.try .qr{width:41mm;height:41mm;background:#fff;border-radius:2mm;overflow:hidden}
+.try .qr img{display:block;width:100%}
+.try h2{font-size:24pt;line-height:1.15;color:#f3d9a4}
+.try .url{margin-top:2mm;font-weight:700;font-size:11.5pt;white-space:nowrap}
+.try .wifi{margin-top:3mm;display:flex;gap:2mm;align-items:center;font-size:11pt;line-height:1.4}
+.try .wifi svg{width:8mm;height:8mm;flex:none}
+.say{align-self:center;background:#fff8ec;color:#2b3a33;border-radius:2mm;padding:3.4mm 4mm 3.6mm}
+.say h3{font-size:14pt;color:#a8491f;margin-bottom:1.4mm}
+.say p{font-size:10.5pt;line-height:1.45}
+.say p+p{margin-top:1.6mm}
+/* 아직 채우지 않은 칸 */
+.blank{text-decoration:underline dashed .3mm;text-underline-offset:1mm}
+[contenteditable]{outline:0;cursor:text}
+.bar{display:none}
+@media print{[contenteditable]{caret-color:transparent}}
+@media screen{
+  body{background:#ddd6c8;padding:64px 0 40px}
+  .sheet{margin:0 auto;box-shadow:0 4px 24px #0003}
+  [contenteditable]:hover,[contenteditable]:focus{outline:2px dashed #e07f55;outline-offset:3px}
+  .bar{position:fixed;inset:0 0 auto;z-index:9;display:flex;gap:16px;align-items:center;justify-content:center;padding:10px 16px;background:#1f3329;color:#fff4e0;font-size:15px}
+  .bar button{font:700 15px "IBM Plex Sans KR",sans-serif;min-height:40px;padding:0 18px;border:0;border-radius:6px;background:#f3d9a4;color:#1f3329;cursor:pointer}
+}
+</style>
+</head>
+<body>
+<div class="bar"><span id="barText"></span><button type="button" onclick="print()">인쇄 / PDF로 저장</button></div>
+<div class="sheet">
+  <header class="fascia">
+    <svg viewBox="10 20 100 92" aria-hidden="true"><rect x="18" y="38" width="84" height="72" rx="16" fill="#FBDCC4"/><path d="M36 24H60V44A12 12 0 0 1 36 44Z" fill="#FFF8EF" stroke="#F29E74" stroke-width="4" stroke-linejoin="round"/><path d="M84 24H98Q108 24 108 34V44A12 12 0 0 1 84 44Z" fill="#FFF8EF" stroke="#F29E74" stroke-width="4" stroke-linejoin="round"/><path d="M12 34Q12 24 22 24H36V44A12 12 0 0 1 12 44Z" fill="#F29E74"/><path d="M60 24H84V44A12 12 0 0 1 60 44Z" fill="#F29E74"/><circle cx="60" cy="82" r="20" fill="#E3F4EA" stroke="#FFF8EF" stroke-width="5"/><path d="M47 90C47 73 73 73 73 90Q73 93 70 93H50Q47 93 47 90Z" fill="#E8A06A"/></svg>
+    <h1>재빵소</h1>
+    <p>우리 학교 빵 자판기 앞</p>
+  </header>
+  <svg class="awning" viewBox="0 0 210 10" aria-hidden="true"><path d="M0 -1h15v4.5a7.5 6.5 0 0 1-15 0z" fill="#E07F55"/><path d="M15 -1h15v4.5a7.5 6.5 0 0 1-15 0z" fill="#FFF8EC"/><path d="M30 -1h15v4.5a7.5 6.5 0 0 1-15 0z" fill="#E07F55"/><path d="M45 -1h15v4.5a7.5 6.5 0 0 1-15 0z" fill="#FFF8EC"/><path d="M60 -1h15v4.5a7.5 6.5 0 0 1-15 0z" fill="#E07F55"/><path d="M75 -1h15v4.5a7.5 6.5 0 0 1-15 0z" fill="#FFF8EC"/><path d="M90 -1h15v4.5a7.5 6.5 0 0 1-15 0z" fill="#E07F55"/><path d="M105 -1h15v4.5a7.5 6.5 0 0 1-15 0z" fill="#FFF8EC"/><path d="M120 -1h15v4.5a7.5 6.5 0 0 1-15 0z" fill="#E07F55"/><path d="M135 -1h15v4.5a7.5 6.5 0 0 1-15 0z" fill="#FFF8EC"/><path d="M150 -1h15v4.5a7.5 6.5 0 0 1-15 0z" fill="#E07F55"/><path d="M165 -1h15v4.5a7.5 6.5 0 0 1-15 0z" fill="#FFF8EC"/><path d="M180 -1h15v4.5a7.5 6.5 0 0 1-15 0z" fill="#E07F55"/><path d="M195 -1h15v4.5a7.5 6.5 0 0 1-15 0z" fill="#FFF8EC"/></svg>
+
+  <section class="intro">
+    <h2>갓 구운 빵 말고,<br>갓 확인한 빵.</h2>
+    <p>학교 빵 자판기에 빵이 남았는지,<br>가기 전에 폰으로 먼저 보는 사이트</p>
+  </section>
+
+  <!-- ① 팀원: 브라우저에서 눌러 고칩니다. Enter 로 줄을 늘립니다. -->
+  <aside class="team">
+    <svg viewBox="0 0 160 40" aria-hidden="true"><path d="M22 40L80 5L138 40" stroke="#5B4632" stroke-width="2.4" fill="none"/><circle cx="80" cy="5" r="4.5" fill="#C99A4A"/></svg>
+    <div class="board">
+      <b>동아리 SHIC</b>
+      <ul contenteditable="true" spellcheck="false" aria-label="팀원 학번과 이름" data-hint="학번 이름">
+        <li class="blank">학번 이름</li>
+        <li class="blank">학번 이름</li>
+        <li class="blank">학번 이름</li>
+      </ul>
+    </div>
+  </aside>
+
+  <div class="mid">
+    <section>
+      <h2 class="sec">왜 만들었나요?</h2>
+      <p>쉬는 시간에 빵 사러 뛰어갔는데 자판기가 텅 비어 있던 적, 있지 않나요? 가기 전에 미리 보고 싶어서 자판기 앞에 카메라를 놓았어요.</p>
+      <p class="name"><span>재고</span>+<span>제빵소</span>=<span class="r">재빵소</span></p>
+    </section>
+    <section>
+      <h2 class="sec">무엇을 할 수 있나요?</h2>
+      <ul class="feat">
+        <li><svg viewBox="-1 -1 46 46"><circle cx="22" cy="22" r="22" fill="#2f4a3e"/><path d="M8 22c4-7 9-10 14-10s10 3 14 10c-4 7-9 10-14 10S12 29 8 22z" fill="#fff8ec"/><circle cx="22" cy="22" r="5.5" fill="#e07f55"/></svg><div><b>지금 자판기 안을 바로 봐요</b><span>보는 동안 1초마다 새 사진으로 바뀌어요.</span></div></li>
+        <li><svg viewBox="-1 -1 46 46"><circle cx="22" cy="22" r="22" fill="#2f4a3e"/><rect x="14" y="8" width="16" height="28" rx="3" fill="#fff8ec"/><path d="M18 22l3 3.4 5.4-6.4" fill="none" stroke="#e07f55" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>설치도 로그인도 없어요</b><span>QR만 찍으면 폰에서 바로 열려요.</span></div></li>
+        <li><svg viewBox="-1 -1 46 46"><circle cx="22" cy="22" r="22" fill="#2f4a3e"/><rect x="12" y="20" width="20" height="14" rx="3" fill="#fff8ec"/><path d="M16 20v-4a6 6 0 0 1 12 0v4" fill="none" stroke="#fff8ec" stroke-width="3"/><circle cx="22" cy="27" r="2.6" fill="#e07f55"/></svg><div><b>사진은 남기지 않아요</b><span>지난 사진은 바로 지워져요.</span></div></li>
+      </ul>
+    </section>
+  </div>
+
+  <section class="how">
+    <h2 class="sec">어떻게 쓰나요?</h2>
+    <div class="steps">
+      <div class="step">
+        <h3><i>1</i>QR을 찍어요</h3>
+        <div class="phone"><div class="scan"><div class="qr"><img src="img/qr.svg" alt=""></div><span>카메라로 비추면<br>사이트가 열려요</span></div></div>
+      </div>
+      <div class="step">
+        <h3><i>2</i>버튼을 눌러요</h3>
+        <div class="phone"><img class="full" src="img/step2-home.jpg" alt="재빵소 첫 화면">
+          <svg class="tap" viewBox="0 0 60 60" aria-hidden="true"><circle cx="24" cy="18" r="15" fill="none" stroke="#e07f55" stroke-width="4"/><path d="M20 18a4.5 4.5 0 0 1 9 0v14l11 3c4 1 6 4 5 8l-2 9c-1 4-3 6-7 6H27c-3 0-5-1-7-4l-9-13c-2-4 3-7 6-4l3 3z" fill="#fff" stroke="#1f3329" stroke-width="2.6" stroke-linejoin="round"/></svg></div>
+      </div>
+      <div class="step">
+        <h3><i>3</i>빵이 보이면 출발!</h3>
+        <div class="window"><img src="img/step3-player.png" alt="자판기 안이 보이는 실시간 화면"></div>
+        <p class="cap">화면 속 빵은 예시 그림이에요.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="try">
+    <div class="qr"><img src="img/qr.svg" alt="재빵소 접속 QR"></div>
+    <div>
+      <h2>지금 찍어서<br>써 보세요</h2>
+      <p class="url">jaebbangsso.vercel.app</p>
+      <p class="wifi"><svg viewBox="0 0 24 24" fill="none" stroke="#f4d774" stroke-width="2.4" stroke-linecap="round"><path d="M2.5 9.5a14 14 0 0 1 19 0M6 13.3a9 9 0 0 1 12 0M9.4 17a4 4 0 0 1 5.2 0"/><circle cx="12" cy="20" r=".8" fill="#f4d774"/></svg><span>학교 Wi-Fi에<br>연결하고 찍어 주세요.</span></p>
+    </div>
+    <!-- ② 팀원 한마디: 브라우저에서 눌러 고칩니다. -->
+    <div class="say">
+      <h3>만든 사람 한마디</h3>
+      <div contenteditable="true" spellcheck="false" aria-label="팀원 한마디" data-hint="“한마디를 적어 주세요.” 이름">
+        <p class="blank">“한마디를 적어 주세요.” 이름</p>
+        <p class="blank">“한마디를 적어 주세요.” 이름</p>
+      </div>
+    </div>
+  </section>
+</div>
+<script>
+// 빈칸 채우기: 누르면 안내 글이 통째로 선택되고, 글을 적으면 밑줄이 사라진다. 적은 글은 이 창에만 있다(저장하지 않는다).
+const fields = [...document.querySelectorAll('[contenteditable]')];
+const rows = (field) => [...field.children];
+function refresh() {
+  let left = 0;
+  for (const field of fields) for (const row of rows(field)) {
+    const empty = row.textContent.trim() === field.dataset.hint;
+    row.classList.toggle('blank', empty);
+    left += empty;
+  }
+  document.getElementById('barText').textContent = left
+    ? `밑줄 친 빈칸 ${left}곳을 눌러 적어 주십시오. Enter: 줄 추가, 지우기: 줄 삭제`
+    : '다 채웠습니다. 창을 닫기 전에 PDF로 저장해 주십시오.';
+}
+for (const field of fields) {
+  field.addEventListener('input', refresh);
+  field.addEventListener('click', (event) => {
+    const row = event.target.closest('.blank');
+    if (row) getSelection().selectAllChildren(row);
+  });
+  field.addEventListener('paste', (event) => {
+    event.preventDefault();
+    document.execCommand('insertText', false, event.clipboardData.getData('text/plain'));
+  });
+}
+addEventListener("beforeprint", () => document.activeElement?.blur());   // 커서가 인쇄되지 않게 한다
+refresh();
+</script>
+</body>
+</html>

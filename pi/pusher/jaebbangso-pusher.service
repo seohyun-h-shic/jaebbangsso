@@ -1,0 +1,17 @@
+# 재빵소 Vercel 판 송출기 — 사용자 단위(sudo 없이 등록). setup_pusher.sh 가 @REPO@ 를 채워 설치한다.
+# 저장소의 docs/systemd/jaebbangso-pusher.service 는 사용자 pi 와 sudo 를 전제해 이 파이에 맞지 않는다.
+
+[Unit]
+Description=Jaebbangso SHIC v4 Camera Pusher (user)
+# 카메라는 한 프로그램만 쓸 수 있다. 이 서비스를 켜면 학교 Wi-Fi 판(8080)이 멈춘다.
+Conflicts=jaebbangso.service
+
+[Service]
+Type=simple
+WorkingDirectory=@REPO@
+ExecStart=/usr/bin/bash @REPO@/scripts/run-pusher.sh
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target

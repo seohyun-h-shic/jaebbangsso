@@ -11,3 +11,6 @@
 /.pi-data/
 .env.local
 .env*.local
+/pi/
+/poster/
+/HANDOVER.md
