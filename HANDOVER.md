@@ -1,6 +1,6 @@
 # 재빵소 인수인계서 (2026 → 2027)
 
-제작자: Cho Ha Jin, 서현고등학교(Seohyun High School). 사이트 초기판은 GitHub 계정 `pierrvel` · 저작권 구분은 [`COPYRIGHT.md`](COPYRIGHT.md). 사이트 맨 아래와 이 저장소의 제작자 표시는 이어받은 뒤에도 남겨 둔다.
+서현고등학교(Seohyun High School) 동아리 SHIC. 기획 총괄: GitHub 계정 `pierrvel` · 개발 총괄: Cho Ha Jin(`jokerboy0974`). 저작권 안내는 [`COPYRIGHT.md`](COPYRIGHT.md). 사이트 맨 아래와 이 저장소의 제작자 표시는 이어받은 뒤에도 남겨 둔다.
 
 작성: 2026-12-18, 2026학년도 개발 담당. 이 저장소를 이어받는 사람이 **가장 먼저 읽는 문서**다.
 나머지 문서는 맨 아래 "9. 문서 안내"에 있다.

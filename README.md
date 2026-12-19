@@ -42,4 +42,7 @@ cd pi && python3 -X utf8 -m unittest discover -s tests -v   # 파이 프로그�
 
 **© 2026 Cho Ha Jin 외, 서현고등학교(Seohyun High School)** · 동아리 SHIC
 
-사이트 초기판은 GitHub 계정 `pierrvel`이 만들었습니다. 부분별 구분은 [`COPYRIGHT.md`](COPYRIGHT.md)에 있습니다.
+- 기획 총괄: `pierrvel`
+- 개발 총괄: Cho Ha Jin (`jokerboy0974`)
+
+자세한 내용은 [`COPYRIGHT.md`](COPYRIGHT.md)에 있습니다.
