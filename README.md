@@ -36,8 +36,10 @@ cd pi && python3 -X utf8 -m unittest discover -s tests -v   # 파이 프로그�
 
 1. 학생 화면에서 카메라 URL을 입력·수정하거나 재연결 주소를 바꿀 수 있는 길을 만들지 않습니다.
 2. 관리자 비밀번호, API 시크릿, 장치 토큰을 코드(`VITE_*` 포함), HTML, `localStorage`, Git에 넣지 않습니다. 이 저장소는 공개입니다.
-3. 학생의 이름·학번 같은 개인 정보를 저장소에 올리지 않습니다.
+3. 학생의 이름·학번 같은 개인 정보를 본인 동의 없이 저장소에 올리지 않습니다.
 
----
+## 제작자와 저작권
 
-2026학년도 동아리 SHIC 제작.
+**© 2026 Cho Ha Jin, 서현고등학교(Seohyun High School)** · 동아리 SHIC
+
+자세한 내용은 [`COPYRIGHT.md`](COPYRIGHT.md)에 있습니다.

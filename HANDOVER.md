@@ -1,5 +1,7 @@
 # 재빵소 인수인계서 (2026 → 2027)
 
+제작자: Cho Ha Jin, 서현고등학교(Seohyun High School) · 저작권 표시는 [`COPYRIGHT.md`](COPYRIGHT.md). 사이트 맨 아래와 이 저장소의 제작자 표시는 이어받은 뒤에도 남겨 둔다.
+
 작성: 2026-12-18, 2026학년도 개발 담당. 이 저장소를 이어받는 사람이 **가장 먼저 읽는 문서**다.
 나머지 문서는 맨 아래 "9. 문서 안내"에 있다.
 
@@ -17,14 +19,15 @@
 | 코드 (이 저장소) | GitHub 조직 `seohyun-h-shic`의 `jaebbangsso` | 2026-12-18부터 공식 저장소. **공개로 둔다**(Vercel 무료 플랜은 조직의 비공개 저장소를 배포하지 못한다고 알려져 있다) |
 | 옛 저장소 | `jokerboy0974/jaebbangsso`(개인), `pierrvel/jaebbangso`(초기판) | 12-17까지의 기록. 새 작업은 하지 않는다 |
 | 사이트 | Vercel 팀 `shicteam04`, 프로젝트 `jaebbangsso`, 지역 `icn1`(서울), Hobby(무료) | `main`에 올리면 자동 배포된다 |
-| 저장소(데이터) | Upstash Redis(무료) | Vercel 프로젝트의 환경 변수로 연결된다. 계정 위치는 Vercel 프로젝트의 Storage·Integrations 화면에서 확인한다 |
+| 저장소(데이터) | Upstash Redis(무료) | Vercel 프로젝트의 Storage에 있는 `upstash-kv-violet-ladder`(도쿄 `hnd1`, 2026-12-15 생성). **Upstash 계정이 따로 없고** Vercel 팀에 딸려 있다. 사용량은 그 화면의 "Open in Upstash"에서 본다 |
 | 파이 원격 접속 | Raspberry Pi Connect, 동아리 계정 `shic04` | 원격 셸·화면 공유. 파이 이름 "Shicberry Pi 5" |
 | 파이 | Raspberry Pi 5 8GB, Raspberry Pi OS 13(Trixie), 사용자 `shic` | 프로그램은 `~/jaebbangso/jaebbangso.py`, 사용자 단위 자동 실행(`systemctl --user … jaebbangso`) |
 
 **이어받을 때 할 일**
 1. GitHub 조직 `seohyun-h-shic`에 새 담당자를 관리자로 넣는다.
 2. Vercel 팀 `shicteam04`과 Pi Connect `shic04`의 로그인 정보를 동아리 방식대로 넘겨받는다.
-3. 아래 "2. 비밀값"의 비밀번호를 **직접 만나서** 넘겨받고, 받은 뒤 관리자 비밀번호와 장치 토큰을 새로 바꾼다(절차는 2번).
+3. **Vercel에 이어진 GitHub 로그인을 새 담당자 것으로 바꾼다.** 2026-12-19 기준 Vercel 팀 계정에는 2026년 담당자의 개인 GitHub(`jokerboy0974`)가 이어져 있다. Vercel의 Account Settings → Authentication(로그인 연결)에서 바꾸고, 프로젝트의 Settings → Git에 `seohyun-h-shic/jaebbangsso`가 그대로 보이는지 확인한다. 이것을 바꾸기 전에 2026년 담당자를 조직에서 빼면 자동 배포가 멈출 수 있다.
+4. 아래 "2. 비밀값"의 비밀번호를 **직접 만나서** 넘겨받고, 받은 뒤 관리자 비밀번호와 장치 토큰을 새로 바꾼다(절차는 2번).
 
 ## 2. 비밀값과 비밀번호
 
@@ -46,7 +49,7 @@
 | `WATCH_TOKEN_SECRET` | 학생 시청권(쿠키) 서명용. 없으면 장치 토큰을 쓴다 |
 | `ADMIN_USERNAME`, `ADMIN_PASSWORD_HASH` | 관리 화면 로그인 |
 | `SITE_ORIGIN` | `https://jaebbangsso.vercel.app`. 다른 사이트에서 오는 요청을 막는다 |
-| `KV_REST_API_URL`, `KV_REST_API_TOKEN` (또는 `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN`) | Upstash Redis 연결 |
+| `KV_REST_API_URL`, `KV_REST_API_TOKEN` (또는 `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN`) | Upstash Redis 연결. Vercel이 자동으로 넣는다. 함께 들어 있는 `KV_URL`, `REDIS_URL`은 코드에서 쓰지 않는다 |
 | `CAMERA_ENABLED`, `CAMERA_ALWAYS_OPEN` | 비상용. 각각 `false`·`true`로 두면 관리 화면 설정보다 앞선다. 평소에는 두지 않는다 |
 
 **관리자 비밀번호 바꾸기**

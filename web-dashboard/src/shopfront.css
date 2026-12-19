@@ -65,6 +65,7 @@ h1{margin:0 0 30px;flex:1;min-width:0;font-family:var(--sign-font);font-weight:4
 
 footer.wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px 20px;padding-top:6px;padding-bottom:24px;font-size:14px;color:var(--muted)}
 footer.wrap>span{padding-top:10px}
+.footer-credit{flex-basis:100%;font-size:13px;color:var(--muted)}
 .footer-line{max-width:1072px;margin:0 auto;border-top:1px dashed var(--line)}
 .text-btn{min-height:44px;border:0;background:none;padding:0;color:var(--wood-dark);font-size:14px;text-decoration:underline;text-underline-offset:4px}
 

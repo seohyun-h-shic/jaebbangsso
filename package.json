@@ -2,6 +2,7 @@
   "name": "jaebbangso",
   "private": true,
   "version": "0.4.0",
+  "author": "Cho Ha Jin (Seohyun High School)",
   "type": "module",
   "engines": {
     "node": ">=20.19.0"
