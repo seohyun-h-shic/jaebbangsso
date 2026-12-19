@@ -9,7 +9,7 @@
 
 - **무엇:** 학교 빵 자판기 앞의 카메라 화면을 학생이 폰으로 보는 사이트. 학생은 QR을 찍어 `https://jaebbangsso.vercel.app/`에 들어가고, **보는 동안 1초마다 새 사진**을 본다. 사진은 남기지 않는다.
 - **구성:** 라즈베리 파이 5(`shicberry`) + Logitech Brio 300 → 인터넷(HTTPS) → Vercel 사이트(함수) + Upstash Redis(최신 사진 1장과 설정).
-- **2026-12-18 기준 상태:** 자판기 앞에 설치되어 운영 중. 사이트 커밋 `cf6b3bf`, 파이 프로그램 `pi/jaebbangso.py`(앞 16자리 해시 `343fb7ad650b8281`).
+- **2026-12-19 기준 상태:** 자판기 앞에 설치되어 있다. 사이트는 이 저장소의 `main`에서 배포된다. 같은 날 장치 토큰과 관리자 비밀번호를 새로 바꿨고, **오프라인인 파이에는 아직 새 토큰을 넣지 않았다**(넣기 전에는 사진이 나오지 않는다. 절차는 2번). 파이 프로그램 `pi/jaebbangso.py`(앞 16자리 해시 `343fb7ad650b8281`).
 - **운영 시간(관리 화면 설정):** 평일 08:00~16:45. 하루 송출 시간 상한 45분(무료 한도 때문). 1회 시청 60초, 하루 600초.
 
 ## 1. 계정과 소유
@@ -26,8 +26,9 @@
 **이어받을 때 할 일**
 1. GitHub 조직 `seohyun-h-shic`에 새 담당자를 관리자로 넣는다.
 2. Vercel 팀 `shicteam04`과 Pi Connect `shic04`의 로그인 정보를 동아리 방식대로 넘겨받는다.
-3. **Vercel에 이어진 GitHub 로그인을 새 담당자 것으로 바꾼다.** 2026-12-19 기준 Vercel 팀 계정에는 2026년 담당자의 개인 GitHub(`jokerboy0974`)가 이어져 있다. Vercel의 Account Settings → Authentication(로그인 연결)에서 바꾸고, 프로젝트의 Settings → Git에 `seohyun-h-shic/jaebbangsso`가 그대로 보이는지 확인한다. 이것을 바꾸기 전에 2026년 담당자를 조직에서 빼면 자동 배포가 멈출 수 있다.
-4. 아래 "2. 비밀값"의 비밀번호를 **직접 만나서** 넘겨받고, 받은 뒤 관리자 비밀번호와 장치 토큰을 새로 바꾼다(절차는 2번).
+3. **Vercel에 이어진 GitHub 로그인을 동아리 계정 `shicteam04`로 바꾼다**(2026-12-19에 조직 `seohyun-h-shic`의 Owner로 넣었다). 2026-12-19 기준 Vercel 팀 계정에는 2026년 담당자의 개인 GitHub(`jokerboy0974`)가 이어져 있다. Vercel의 Account Settings → Authentication(로그인 연결)에서 바꾸고, 프로젝트의 Settings → Git에 `seohyun-h-shic/jaebbangsso`가 그대로 보이는지 확인한다. 이것을 바꾸기 전에 2026년 담당자를 조직에서 빼면 자동 배포가 멈출 수 있다.
+4. Vercel 계정의 2단계 인증을 확인한다. 2026-12-19에 Vercel이 "2027-01-20까지 인증 앱을 설정하라"고 안내했다. 인증 앱과 복구 코드는 한 사람의 폰에만 두지 말고 다음 담당자에게 넘긴다.
+5. 아래 "2. 비밀값"의 비밀번호를 **직접 만나서** 넘겨받고, 받은 뒤 관리자 비밀번호와 장치 토큰을 새로 바꾼다(절차는 2번).
 
 ## 2. 비밀값과 비밀번호
 
@@ -54,12 +55,12 @@
 
 **관리자 비밀번호 바꾸기**
 1. 이 저장소에서 `node scripts/hash-admin-password.mjs`를 실행하고 새 비밀번호를 입력한다. 해시 한 줄이 나온다.
-2. Vercel의 `ADMIN_PASSWORD_HASH`를 그 값으로 바꾼다(필요하면 `ADMIN_USERNAME`도).
+2. Vercel의 `ADMIN_PASSWORD_HASH`를 그 값으로 바꾼다(필요하면 `ADMIN_USERNAME`도). 변수 줄의 ⋯ → **Rotate**로 바꾼다. Edit는 옛 값을 보여 주는 화면이라 이메일 인증을 요구한다.
 3. Vercel에서 다시 배포(Redeploy)한다. 환경 변수는 다시 배포해야 적용된다.
 
 **장치 토큰 바꾸기**
 1. 긴 무작위 값을 만든다(예: `openssl rand -hex 32`). 화면 공유·채팅에 남기지 않는다.
-2. Vercel의 `BREAD_DEVICE_TOKEN`을 바꾸고 다시 배포한다.
+2. Vercel의 `BREAD_DEVICE_TOKEN`을 ⋯ → **Rotate**로 바꾸고 다시 배포한다.
 3. 파이에서 `python3 ~/jaebbangso/jaebbangso.py --set-upload`를 실행해 새 토큰을 입력하고 `systemctl --user restart jaebbangso`.
 4. 학생 사이트에서 사진이 나오는지 본다. 2와 3 사이에는 사진이 끊긴다(운영 시간 밖에 한다).
 
