@@ -1,12 +1,17 @@
 # 저작권
 
-**© 2026 Cho Ha Jin, 서현고등학교(Seohyun High School)**
+**© 2026 Cho Ha Jin 외, 서현고등학교(Seohyun High School) 동아리 SHIC**
 
-- 제작자: Cho Ha Jin
-- 소속 기관: 서현고등학교 (Seohyun High School), 동아리 SHIC
-- 대상: 재빵소(Jaebbangso) 사이트, 파이 프로그램, 설명서, 포스터 양식
+Copyright © 2026 Cho Ha Jin and contributors. Seohyun High School, SHIC club.
 
-Copyright © 2026 Cho Ha Jin, Seohyun High School. Jaebbangso website, Raspberry Pi program, manuals and poster template.
+저작권은 각 부분을 만든 사람에게 있다. 아래는 이 저장소의 커밋 기록에 근거한 구분이다.
+
+| 만든 사람 | 부분 |
+|---|---|
+| Cho Ha Jin, 서현고등학교(Seohyun High School) | 파이 프로그램과 도구·테스트(`pi/`), 설명서와 기록, 포스터 양식, 2026-12-15 이후의 사이트 변경(1초 사진 방식, 시청 화면, 운영 설정 확장 등) |
+| GitHub 계정 `pierrvel` | 2026-12-13에 올린 사이트 초기판과 관리 화면 로그인·설정(`api/`, `web-dashboard/`의 바탕), `edge-pi/`, `legacy/` 등 처음 커밋에 든 파일 |
+
+한 파일을 두 사람이 고친 경우가 많다. 줄마다 누가 썼는지는 `git blame`으로 볼 수 있다.
 
 ## 다른 사람의 저작물
 

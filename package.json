@@ -3,6 +3,7 @@
   "private": true,
   "version": "0.4.0",
   "author": "Cho Ha Jin (Seohyun High School)",
+  "contributors": ["pierrvel (https://github.com/pierrvel)"],
   "type": "module",
   "engines": {
     "node": ">=20.19.0"
